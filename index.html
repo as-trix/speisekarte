@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speisekarte — Learn to Read German Menus</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-row">
+      <h1>🥨 Speisekarte</h1>
+      <p class="subtitle">Learn to read menus & order food in German</p>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="browse">Browse</button>
+      <button class="tab" data-tab="phrases">Phrases</button>
+      <button class="tab" data-tab="flashcards">Flashcards</button>
+      <button class="tab" data-tab="quiz">Quiz</button>
+      <button class="tab" data-tab="dialogues">Dialogues</button>
+      <button class="tab" data-tab="places">Places</button>
+      <button class="tab" data-tab="tips">Tips</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- BROWSE -->
+    <section id="browse" class="panel active">
+      <div class="controls">
+        <input type="search" id="search" placeholder="Search German or English…" />
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+        </select>
+      </div>
+      <div id="categoryGrid" class="category-grid"></div>
+      <div id="vocabList" class="vocab-list"></div>
+    </section>
+
+    <!-- PHRASES -->
+    <section id="phrases" class="panel">
+      <div class="controls">
+        <select id="phraseScene">
+          <option value="all">All situations</option>
+        </select>
+      </div>
+      <div id="phraseList" class="phrase-list"></div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="flashcards" class="panel">
+      <div class="controls">
+        <select id="deckSelect">
+          <option value="all">All vocabulary</option>
+        </select>
+        <label class="check"><input type="checkbox" id="onlyDifficult" /> Only words I struggle with</label>
+        <button id="resetProgress" class="ghost">Reset progress</button>
+      </div>
+      <div class="flashcard-stage">
+        <div id="flashcard" class="flashcard">
+          <div class="card-face front">
+            <div class="card-pill" id="cardCategory">—</div>
+            <div class="card-word" id="cardGerman">—</div>
+            <div class="card-extra" id="cardArticle"></div>
+            <button class="speak-btn" id="cardSpeak" aria-label="Hear pronunciation">🔊</button>
+          </div>
+          <div class="card-face back hidden">
+            <div class="card-pill" id="cardCategoryBack">—</div>
+            <div class="card-word" id="cardEnglish">—</div>
+            <div class="card-extra" id="cardPronunciation"></div>
+            <div class="card-example" id="cardExample"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-actions">
+        <button id="cardFlip">Flip</button>
+        <button id="cardAgain" class="bad">Again</button>
+        <button id="cardHard" class="warn">Hard</button>
+        <button id="cardGood" class="good">Good</button>
+        <button id="cardEasy" class="easy">Easy</button>
+      </div>
+      <div class="progress-row">
+        <span id="progressText">0 / 0</span>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="panel">
+      <div class="controls">
+        <select id="quizCategory">
+          <option value="all">All categories</option>
+        </select>
+        <select id="quizMode">
+          <option value="de-en">German → English (multiple choice)</option>
+          <option value="en-de">English → German (multiple choice)</option>
+          <option value="listen">Listen → Type the German word</option>
+          <option value="article">Pick the correct article (der/die/das)</option>
+        </select>
+        <button id="newQuiz">New question</button>
+      </div>
+      <div id="quizCard" class="quiz-card">
+        <div id="quizPrompt" class="quiz-prompt">Press "New question" to start.</div>
+        <div id="quizChoices" class="quiz-choices"></div>
+        <input id="quizInput" class="quiz-input hidden" placeholder="Type the German word…" />
+        <button id="quizSubmit" class="hidden">Check</button>
+        <div id="quizFeedback" class="quiz-feedback"></div>
+      </div>
+      <div class="score-row">
+        <span>Score this session: <strong id="quizScore">0 / 0</strong></span>
+        <button id="resetQuizScore" class="ghost">Reset score</button>
+      </div>
+    </section>
+
+    <!-- DIALOGUES -->
+    <section id="dialogues" class="panel">
+      <div class="controls">
+        <select id="dialogueSelect"></select>
+        <button id="playDialogue">▶ Play full dialogue</button>
+      </div>
+      <div id="dialogueScene" class="dialogue-scene"></div>
+    </section>
+
+    <!-- PLACES -->
+    <section id="places" class="panel">
+      <div id="placeList" class="place-list"></div>
+    </section>
+
+    <!-- TIPS -->
+    <section id="tips" class="panel">
+      <div class="tips-content">
+        <h2>Restaurant & café etiquette in the German-speaking world</h2>
+
+        <h3>Greetings on entry</h3>
+        <ul>
+          <li><b>Guten Tag</b> (general daytime) / <b>Guten Abend</b> (evening) — standard.</li>
+          <li><b>Grüß Gott</b> — common in Bavaria & Austria.</li>
+          <li><b>Grüezi</b> — Switzerland.</li>
+          <li><b>Servus</b> — informal, Bavaria/Austria; also used to leave.</li>
+        </ul>
+
+        <h3>Seating</h3>
+        <ul>
+          <li>In casual places, look for a sign: <b>"Bitte warten Sie, bis Sie platziert werden"</b> (please wait to be seated) or just sit down.</li>
+          <li>In busy beer gardens & traditional <i>Gasthäuser</i>, sharing tables is normal. Ask <b>"Ist hier noch frei?"</b> (Is this seat free?).</li>
+          <li><b>Stammtisch</b> — a regulars' table, often labeled. Don't sit there.</li>
+        </ul>
+
+        <h3>Ordering</h3>
+        <ul>
+          <li>Get the server's attention with eye contact, a small wave, or <b>"Entschuldigung"</b>. Snapping or shouting "Hallo!" is rude.</li>
+          <li>Use <b>"Ich hätte gern…"</b> (I'd like…) or <b>"Ich nehme…"</b> (I'll have…).</li>
+          <li>Tap water is rarely free; ordering it can earn a sigh. Order <b>"ein stilles Wasser"</b> (still) or <b>"ein Wasser mit Kohlensäure / Sprudel"</b> (sparkling).</li>
+          <li>Bread on the table is often <b>not free</b> — you'll be charged per piece.</li>
+        </ul>
+
+        <h3>Toasting</h3>
+        <ul>
+          <li><b>Prost!</b> — for beer & casual drinks.</li>
+          <li><b>Zum Wohl!</b> — for wine & formal toasts.</li>
+          <li>Make eye contact with each person while clinking — superstition says no eye contact = seven years of bad luck (or bad sex, depending who you ask).</li>
+        </ul>
+
+        <h3>Before eating</h3>
+        <ul>
+          <li>Wait until everyone is served, then say <b>"Guten Appetit!"</b> or <b>"Mahlzeit!"</b> (especially at lunch).</li>
+        </ul>
+
+        <h3>Paying</h3>
+        <ul>
+          <li>You ask for the bill: <b>"Die Rechnung, bitte"</b> or <b>"Zahlen, bitte"</b>.</li>
+          <li>Servers may ask <b>"Zusammen oder getrennt?"</b> (together or separate?). Splitting is normal and easy.</li>
+          <li><b>Tip (Trinkgeld)</b>: round up by 5–10%. Tell the server the total amount when handing over money — e.g., bill is €18.50, say <b>"20, bitte"</b>. Don't leave coins on the table after card payment without telling them.</li>
+          <li>Many small places are <b>cash-only</b> (<i>Nur Bargeld</i>). Always carry some euros.</li>
+        </ul>
+
+        <h3>Leaving</h3>
+        <ul>
+          <li><b>Auf Wiedersehen</b> (formal) / <b>Tschüss</b> (casual) / <b>Ciao</b> (very casual).</li>
+          <li>In Austria/Bavaria: <b>Servus</b> or <b>Pfiat di / Pfiat eich</b>.</li>
+        </ul>
+
+        <h3>Dietary restrictions</h3>
+        <ul>
+          <li><b>Ich bin Vegetarier / Vegetarierin.</b> — I'm vegetarian (m/f).</li>
+          <li><b>Ich esse vegan.</b> — I eat vegan.</li>
+          <li><b>Ich habe eine Allergie gegen…</b> — I'm allergic to…</li>
+          <li><b>Ich vertrage kein Gluten / keine Laktose.</b> — I can't tolerate gluten / lactose.</li>
+          <li><b>Ist da … drin?</b> — Does it contain…?</li>
+        </ul>
+
+        <h3>Decoding a German menu</h3>
+        <ul>
+          <li><b>Vorspeisen</b> — appetizers · <b>Suppen</b> — soups · <b>Salate</b> — salads</li>
+          <li><b>Hauptgerichte / Hauptspeisen</b> — main courses</li>
+          <li><b>Beilagen</b> — sides · <b>Nachspeisen / Desserts</b> — desserts</li>
+          <li><b>Tagesgericht / Tageskarte</b> — daily special / daily menu</li>
+          <li><b>Hausgemacht</b> — homemade · <b>Bio</b> — organic · <b>aus der Region</b> — local</li>
+          <li>Allergen footnotes: numbers/letters next to dishes (e.g. ¹ Farbstoff, ² Konservierungsstoff). Ask if unsure.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Made for menu adventures · Pronunciation uses your browser's German voice (works best in Chrome, Edge, Safari).</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
