@@ -164,6 +164,11 @@ button.ghost:hover { background: var(--bg); color: var(--ink); }
   cursor: pointer;
   transition: transform 0.1s, border-color 0.15s;
   font-size: 0.92rem;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
 }
 
 .cat-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
@@ -177,7 +182,24 @@ button.ghost:hover { background: var(--bg); color: var(--ink); }
 .cat-tile .cat-emoji {
   font-size: 1.5rem;
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.1rem;
+}
+
+.cat-tile .cat-label {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cat-tile .cat-de {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.2;
+}
+
+.cat-tile.active .cat-de {
+  color: var(--accent);
+  opacity: 0.85;
 }
 
 /* VOCAB LIST */
@@ -185,6 +207,7 @@ button.ghost:hover { background: var(--bg); color: var(--ink); }
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.5rem;
+  scroll-margin-top: 150px;
 }
 
 .vocab-row {

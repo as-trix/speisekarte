@@ -88,12 +88,14 @@
     const div = document.createElement("button");
     div.className = "cat-tile";
     div.dataset.cat = c.id;
-    div.innerHTML = `<span class="cat-emoji">${c.emoji}</span> ${escapeHtml(c.label)}`;
+    const subtitle = c.de ? `<span class="cat-de">${escapeHtml(c.de)}</span>` : "";
+    div.innerHTML = `<span class="cat-emoji">${c.emoji}</span><span class="cat-label">${escapeHtml(c.label)}</span>${subtitle}`;
     div.addEventListener("click", () => {
       activeCategory = c.id;
       categoryFilter.value = c.id;
       updateActiveTile();
       renderVocab();
+      vocabList.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     return div;
   }
